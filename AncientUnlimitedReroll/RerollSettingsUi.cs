@@ -70,7 +70,9 @@ internal static class RerollSettingsUi
         var dialog = info.GetNodeOrNull<AcceptDialog>(DialogName);
         if (dialog == null)
         {
-            dialog = new AcceptDialog { Name = DialogName, Transient = true, Exclusive = true };
+            dialog = new AcceptDialog {
+                Name = DialogName, Transient = true, Exclusive = true, DialogHideOnOk = false
+            };
             var section = new VBoxContainer { Name = "Limits", CustomMinimumSize = new Vector2(500, 0) };
             section.AddThemeConstantOverride("separation", 12);
             var perRun = AddLimit(section, "PerRun", text.PerRun);
@@ -83,7 +85,13 @@ internal static class RerollSettingsUi
             info.AddChild(dialog);
 
             dialog.Confirmed += () =>
+            {
+                // Commit typed numbers before hiding the dialog and saving the values.
+                perRun.Apply();
+                perAncient.Apply();
                 RerollFiles.Write(SettingsFile, new RerollLimits((int)perRun.Value, (int)perAncient.Value));
+                dialog.Hide();
+            };
         }
 
         dialog.Title = text.SettingsTitle;

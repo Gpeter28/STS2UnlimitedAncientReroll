@@ -12,7 +12,7 @@ namespace AncientUnlimitedReroll;
 public static class AncientReroll
 {
     internal const string ModId = "AncientUnlimitedReroll";
-    private const string ChoiceKey = ModId + ".REROLL";
+    internal const string ChoiceKey = ModId + ".REROLL";
     private const string TitleKey = ChoiceKey + ".title";
     private const string DescriptionKey = ChoiceKey + ".description";
     private const string LimitReachedKey = ChoiceKey + ".limitReached";
