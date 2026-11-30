@@ -1,0 +1,6 @@
+{
+  "Name": "Unlimited Ancient Reroll",
+  "Description": "Adds a free, unlimited fourth option that rerolls the current Ancient's rewards. In co-op, all players must enable the same version.",
+  "OptionTitle": "Reroll Options",
+  "OptionDescription": "Reroll the three rewards for free. You can reroll as often as you like."
+}

@@ -11,7 +11,7 @@ namespace AncientUnlimitedReroll;
 [ModInitializer(nameof(Initialize))]
 public static class AncientReroll
 {
-    private const string ModId = "AncientUnlimitedReroll";
+    internal const string ModId = "AncientUnlimitedReroll";
     private const string ChoiceKey = ModId + ".REROLL";
     private const string TitleKey = ChoiceKey + ".title";
     private const string DescriptionKey = ChoiceKey + ".description";
@@ -29,7 +29,11 @@ public static class AncientReroll
     private static readonly AccessTools.FieldRef<AncientEventModel, List<EventOption>?> GeneratedOptions =
         AccessTools.FieldRefAccess<AncientEventModel, List<EventOption>?>("_generatedOptions");
 
-    public static void Initialize() => new Harmony(ModId).PatchAll(typeof(AncientReroll).Assembly);
+    public static void Initialize()
+    {
+        ModLocalization.Initialize();
+        new Harmony(ModId).PatchAll(typeof(AncientReroll).Assembly);
+    }
 
     [HarmonyPatch(typeof(AncientEventModel), "GenerateInitialOptionsWrapper")]
     private static class InitialOptionsPatch
@@ -124,13 +128,7 @@ public static class AncientReroll
                 return true;
             }
 
-            var isTitle = __instance.LocEntryKey == TitleKey;
-            __result = LocManager.Instance.Language switch
-            {
-                "zhs" => isTitle ? "刷新选项" : "免费重掷这三项奖励。可重复刷新。",
-                "zht" => isTitle ? "刷新選項" : "免費重擲這三項獎勵。可重複刷新。",
-                _ => isTitle ? "Reroll Options" : "Reroll these three rewards for free. Repeat as often as you like."
-            };
+            __result = ModLocalization.OptionText(__instance.LocEntryKey == TitleKey);
             return false;
         }
     }

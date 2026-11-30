@@ -1,15 +1,7 @@
-# 先古遗民无限刷新
+# 先古遗民无限刷新 / Unlimited Ancient Reroll
 
-适配并编译于《杀戮尖塔 2》Windows 版 v0.114.0。使用游戏自带的 Harmony，无需安装 BaseLib。
+为《杀戮尖塔 2》的先古遗民添加第四个选项，免费无限刷新当前奖励。联机时，所有玩家都需启用同一版本。
 
-先古遗民提供三个常规奖励选项时，第四项是「刷新选项」。免费重掷当前先古遗民的三项奖励，可重复使用。刷新沿用原版奖励池和资格限制。概率上仍可能刷到之前见过的奖励。只有继续按钮或特殊剧情按钮的页面沿用原版流程。
-
-## 安装与联机
-
-1. 将压缩包内的 `AncientUnlimitedReroll` 文件夹放进游戏安装目录下的 `mods` 文件夹。
-2. 重启游戏。如果游戏提示是否启用 Mod，请确认并按提示再次重启。
-3. 联机时房主和每位队友都安装并启用同一版本。每位玩家可以刷新自己的奖励，其他玩家可同时刷新或领取各自的奖励。
-
-## 从源码编译
-
-在本项目目录使用 .NET 9 SDK 执行 `dotnet build -c Release "-p:Sts2Dir=游戏安装目录"`。将输出目录中的 DLL 和同名 JSON 放进游戏的 `mods/AncientUnlimitedReroll` 文件夹。
+- [下载 v1.0.1](AncientUnlimitedReroll-v1.0.1.zip)
+- [安装、联机与编译说明](AncientUnlimitedReroll/README.md)
+- [本地化文件](AncientUnlimitedReroll/localization)
