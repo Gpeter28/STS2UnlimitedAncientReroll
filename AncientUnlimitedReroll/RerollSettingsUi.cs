@@ -1,45 +1,101 @@
 using Godot;
 using HarmonyLib;
-using MegaCrit.Sts2.Core.Nodes.Screens.Settings;
+using MegaCrit.Sts2.Core.Modding;
+using MegaCrit.Sts2.Core.Nodes.Screens.ModdingScreen;
 
 namespace AncientUnlimitedReroll;
 
 internal static class RerollSettingsUi
 {
-    private const string SectionName = "AncientRerollSettings";
+    private const string ButtonName = "AncientRerollSettingsButton";
+    private const string DialogName = "AncientRerollSettings";
     private const string SettingsFile = "settings";
+    private const float ButtonSpace = 70;
 
     internal static RerollLimits Read() => RerollFiles.Read<RerollLimits>(SettingsFile) ?? RerollLimits.Unlimited;
 
-    [HarmonyPatch(typeof(NSettingsScreen), "_Ready")]
-    private static class SettingsPatch
+    [HarmonyPatch(typeof(NModInfoContainer), nameof(NModInfoContainer.Fill))]
+    private static class ShowSettingsPatch
     {
-        private static void Postfix(NSettingsScreen __instance)
+        private static void Postfix(NModInfoContainer __instance, Mod mod)
         {
-            var panel = __instance.GetNode<NSettingsPanel>("%GeneralSettings");
-            var section = new VBoxContainer { Name = SectionName };
-            var text = ModLocalization.Current;
-            var limits = Read();
-            var perRun = AddLimit(section, "PerRun", text.PerRun, limits.PerRun);
-            var perAncient = AddLimit(section, "PerAncient", text.PerAncient, limits.PerAncient);
+            if (mod.manifest?.id != AncientReroll.ModId || mod.state != ModLoadState.Loaded)
+            {
+                HideButton(__instance);
+                return;
+            }
+
+            var button = __instance.GetNodeOrNull<Button>(ButtonName);
+            if (button == null)
+            {
+                button = new Button { Name = ButtonName, Visible = false };
+                __instance.AddChild(button);
+                button.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomWide);
+                button.OffsetLeft = 25;
+                button.OffsetRight = -30;
+                button.OffsetTop = -ButtonSpace;
+                button.OffsetBottom = -16;
+                button.AddThemeFontSizeOverride("font_size", 22);
+                button.Pressed += () => ShowDialog(__instance);
+            }
+
+            button.Text = ModLocalization.Current.SettingsTitle;
+            if (!button.Visible)
+            {
+                __instance.GetNode<Control>("ModDescription").OffsetBottom -= ButtonSpace;
+                button.Show();
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(NModInfoContainer), nameof(NModInfoContainer.Clear))]
+    private static class ClearSettingsPatch
+    {
+        private static void Postfix(NModInfoContainer __instance) => HideButton(__instance);
+    }
+
+    private static void HideButton(NModInfoContainer info)
+    {
+        if (info.GetNodeOrNull<Button>(ButtonName) is { Visible: true } button)
+        {
+            button.Hide();
+            info.GetNode<Control>("ModDescription").OffsetBottom += ButtonSpace;
+        }
+    }
+
+    private static void ShowDialog(NModInfoContainer info)
+    {
+        var text = ModLocalization.Current;
+        var limits = Read();
+        var dialog = info.GetNodeOrNull<AcceptDialog>(DialogName);
+        if (dialog == null)
+        {
+            dialog = new AcceptDialog { Name = DialogName, Transient = true, Exclusive = true };
+            var section = new VBoxContainer { Name = "Limits", CustomMinimumSize = new Vector2(500, 0) };
+            section.AddThemeConstantOverride("separation", 12);
+            var perRun = AddLimit(section, "PerRun", text.PerRun);
+            var perAncient = AddLimit(section, "PerAncient", text.PerAncient);
             section.AddChild(new Label {
                 Text = text.SettingsHint,
                 AutowrapMode = TextServer.AutowrapMode.WordSmart
             });
+            dialog.AddChild(section);
+            info.AddChild(dialog);
 
-            void Save(double _) =>
+            dialog.Confirmed += () =>
                 RerollFiles.Write(SettingsFile, new RerollLimits((int)perRun.Value, (int)perAncient.Value));
-
-            perRun.ValueChanged += Save;
-            perAncient.ValueChanged += Save;
-            panel.Content.AddChild(section);
-            panel.CallDeferred(NSettingsPanel.MethodName.RefreshSize);
         }
+
+        dialog.Title = text.SettingsTitle;
+        dialog.OkButtonText = text.SaveSettings;
+        dialog.GetNode<SpinBox>("Limits/PerRunRow/PerRun").Value = limits.PerRun;
+        dialog.GetNode<SpinBox>("Limits/PerAncientRow/PerAncient").Value = limits.PerAncient;
+        dialog.PopupCentered();
     }
 
-    private static SpinBox AddLimit(VBoxContainer section, string name, string text, int value)
+    private static SpinBox AddLimit(VBoxContainer section, string name, string text)
     {
-        var row = new HBoxContainer();
+        var row = new HBoxContainer { Name = name + "Row" };
         row.AddChild(new Label {
             Text = text,
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
@@ -51,7 +107,6 @@ internal static class RerollSettingsUi
             MinValue = 0,
             MaxValue = int.MaxValue,
             Step = 1,
-            Value = value,
             CustomMinimumSize = new Vector2(135, 0)
         };
         row.AddChild(input);

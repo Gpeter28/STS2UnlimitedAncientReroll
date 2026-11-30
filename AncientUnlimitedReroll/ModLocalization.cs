@@ -9,7 +9,8 @@ internal static class ModLocalization
 {
     internal sealed record Strings(
         string Name, string Description, string OptionTitle, string OptionDescription,
-        string LimitReached, string PerRun, string PerAncient, string SettingsHint);
+        string LimitReached, string PerRun, string PerAncient, string SettingsHint,
+        string SettingsTitle, string SaveSettings);
 
     private static readonly Strings English = Load("eng");
     private static readonly Strings SimplifiedChinese = Load("zhs");

@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Nullable>enable</Nullable>
     <Sts2Dir Condition="'$(Sts2Dir)' == ''">G:\SteamLibrary\steamapps\common\Slay the Spire 2</Sts2Dir>
     <GameAssemblies>$(Sts2Dir)/data_sts2_windows_x86_64</GameAssemblies>

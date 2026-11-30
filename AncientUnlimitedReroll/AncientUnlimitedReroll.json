@@ -2,7 +2,7 @@
   "id": "AncientUnlimitedReroll",
   "name": "Unlimited Ancient Reroll",
   "description": "Adds a free fourth option to reroll Ancient rewards, with configurable limits. In co-op, everyone uses the host's limits.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "has_pck": false,
   "has_dll": true,
   "affects_gameplay": true,
