@@ -1,6 +1,10 @@
 {
   "Name": "Unlimited Ancient Reroll",
-  "Description": "Adds a free, unlimited fourth option that rerolls the current Ancient's rewards. In co-op, all players must enable the same version.",
+  "Description": "Adds a free fourth option to reroll Ancient rewards, with configurable limits. In co-op, everyone uses the host's limits.",
   "OptionTitle": "Reroll Options",
-  "OptionDescription": "Reroll the three rewards for free. You can reroll as often as you like."
+  "OptionDescription": "Reroll the three rewards for free.",
+  "LimitReached": "You have reached your reroll limit.",
+  "PerRun": "Ancient rerolls per run",
+  "PerAncient": "Rerolls per Ancient encounter",
+  "SettingsHint": "0 means unlimited. Applies to new runs. In co-op, everyone uses the host's limits."
 }

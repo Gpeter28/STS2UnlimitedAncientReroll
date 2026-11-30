@@ -7,7 +7,9 @@ namespace AncientUnlimitedReroll;
 
 internal static class ModLocalization
 {
-    private sealed record Strings(string Name, string Description, string OptionTitle, string OptionDescription);
+    internal sealed record Strings(
+        string Name, string Description, string OptionTitle, string OptionDescription,
+        string LimitReached, string PerRun, string PerAncient, string SettingsHint);
 
     private static readonly Strings English = Load("eng");
     private static readonly Strings SimplifiedChinese = Load("zhs");
@@ -18,10 +20,12 @@ internal static class ModLocalization
         ApplyManifestText(LocManager.Instance?.Language);
     }
 
-    internal static string OptionText(bool title)
+    internal static Strings Current => ForLanguage(LocManager.Instance?.Language);
+
+    internal static string OptionText(bool title, bool locked)
     {
-        var strings = ForLanguage(LocManager.Instance?.Language);
-        return title ? strings.OptionTitle : strings.OptionDescription;
+        var strings = Current;
+        return title ? strings.OptionTitle : locked ? strings.LimitReached : strings.OptionDescription;
     }
 
     private static Strings ForLanguage(string? language) => language switch

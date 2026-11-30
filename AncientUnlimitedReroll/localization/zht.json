@@ -1,6 +1,10 @@
 {
   "Name": "先古遺民無限刷新",
-  "Description": "先古遺民的第四項可免費無限刷新目前的獎勵。連線時所有玩家都須啟用相同版本。",
+  "Description": "先古遺民的第四項可免費刷新獎勵，次數上限可在設定中調整。連線採用房主的設定。",
   "OptionTitle": "刷新選項",
-  "OptionDescription": "免費刷新前三項獎勵，可重複刷新。"
+  "OptionDescription": "免費刷新前三項獎勵。",
+  "LimitReached": "已達到刷新次數上限。",
+  "PerRun": "先古遺民刷新次數（每局）",
+  "PerAncient": "先古遺民刷新次數（每次事件）",
+  "SettingsHint": "0 代表無限。新開局時生效。連線採用房主的設定。"
 }

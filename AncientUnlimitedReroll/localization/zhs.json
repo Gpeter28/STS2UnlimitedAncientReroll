@@ -1,6 +1,10 @@
 {
   "Name": "先古遗民无限刷新",
-  "Description": "先古遗民的第四项可免费无限刷新当前奖励。联机时所有玩家都需启用同一版本。",
+  "Description": "先古遗民的第四项可免费刷新奖励，次数上限可在设置中调整。联机采用房主的设置。",
   "OptionTitle": "刷新选项",
-  "OptionDescription": "免费刷新前三项奖励，可重复刷新。"
+  "OptionDescription": "免费刷新前三项奖励。",
+  "LimitReached": "已达到刷新次数上限。",
+  "PerRun": "先古遗民刷新次数（每局）",
+  "PerAncient": "先古遗民刷新次数（每次事件）",
+  "SettingsHint": "0 表示无限。新开局时生效。联机采用房主的设置。"
 }

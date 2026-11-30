@@ -15,6 +15,7 @@ public static class AncientReroll
     private const string ChoiceKey = ModId + ".REROLL";
     private const string TitleKey = ChoiceKey + ".title";
     private const string DescriptionKey = ChoiceKey + ".description";
+    private const string LimitReachedKey = ChoiceKey + ".limitReached";
 
     private delegate IReadOnlyList<EventOption> GenerateOptions(EventModel model);
     private delegate void SetState(EventModel model, LocString description, IEnumerable<EventOption> options);
@@ -42,6 +43,18 @@ public static class AncientReroll
         {
             if (__instance.DebugOption == null && __result.Count == 3 && __result.All(IsAncientChoice))
             {
+                var used = RerollSession.UsedInEncounter(__instance);
+                if (used > 0 && __instance.Owner?.RunState.CurrentRoom?.IsPreFinished != true)
+                {
+                    // An unfinished room is saved before its choices, so replay its recorded rerolls.
+                    for (long i = 0; i < used; i++)
+                    {
+                        RollRewards(__instance);
+                    }
+
+                    __result = GeneratedOptions(__instance)!;
+                }
+
                 __result = AddRerollOption(__instance, __result);
             }
         }
@@ -52,16 +65,28 @@ public static class AncientReroll
 
     private static EventOption[] AddRerollOption(AncientEventModel ancient, IReadOnlyList<EventOption> rewards)
     {
+        var canReroll = RerollSession.CanReroll(ancient);
         var reroll = new EventOption(
-            ancient, () => Reroll(ancient), new LocString("events", TitleKey),
-            new LocString("events", DescriptionKey), ChoiceKey, Array.Empty<IHoverTip>());
+            ancient, canReroll ? () => Reroll(ancient) : null, new LocString("events", TitleKey),
+            new LocString("events", canReroll ? DescriptionKey : LimitReachedKey), ChoiceKey, Array.Empty<IHoverTip>());
         return [rewards[0], rewards[1], rewards[2], reroll.ThatWontSaveToChoiceHistory()];
     }
 
     private static Task Reroll(AncientEventModel ancient)
     {
+        if (RerollSession.CanReroll(ancient))
+        {
+            RollRewards(ancient);
+            RerollSession.Use(ancient);
+            UpdateState(ancient, ancient.Description!, AddRerollOption(ancient, GeneratedOptions(ancient)!));
+        }
+
+        return Task.CompletedTask;
+    }
+
+    private static void RollRewards(AncientEventModel ancient)
+    {
         var previous = GeneratedOptions(ancient)!;
-        IReadOnlyList<EventOption> rewards = previous;
         var previousKeys = previous.Select(option => option.TextKey).ToHashSet(StringComparer.Ordinal);
 
         // Use the player's event RNG and vanilla reward pools on every peer.
@@ -72,14 +97,10 @@ public static class AncientReroll
             if (rolled.Count == 3 && rolled.All(IsAncientChoice) &&
                 !previousKeys.SetEquals(rolled.Select(option => option.TextKey)))
             {
-                rewards = rolled;
                 GeneratedOptions(ancient) = rolled.ToList();
-                break;
+                return;
             }
         }
-
-        UpdateState(ancient, ancient.Description!, AddRerollOption(ancient, rewards));
-        return Task.CompletedTask;
     }
 
     [HarmonyPatch(typeof(NEventRoom), "RefreshEventState")]
@@ -123,12 +144,12 @@ public static class AncientReroll
     {
         private static bool Prefix(LocString __instance, ref string __result)
         {
-            if (__instance.LocTable != "events" || __instance.LocEntryKey is not (TitleKey or DescriptionKey))
+            if (__instance.LocTable != "events" || __instance.LocEntryKey is not (TitleKey or DescriptionKey or LimitReachedKey))
             {
                 return true;
             }
 
-            __result = ModLocalization.OptionText(__instance.LocEntryKey == TitleKey);
+            __result = ModLocalization.OptionText(__instance.LocEntryKey == TitleKey, __instance.LocEntryKey == LimitReachedKey);
             return false;
         }
     }
