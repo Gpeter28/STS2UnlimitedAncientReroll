@@ -5,10 +5,13 @@ namespace AncientUnlimitedReroll;
 
 internal static class ModLocalization
 {
+    internal const string RunRemaining = "AncientRerollRunRemaining";
+    internal const string EncounterRemaining = "AncientRerollEncounterRemaining";
+
     internal sealed record Strings(
         string OptionTitle, string OptionDescription,
         string LimitReached, string PerRun, string PerAncient, string SettingsHint,
-        string SettingsTitle, string SaveSettings);
+        string SettingsTitle, string SaveSettings, string RunRemainingText, string EncounterRemainingText);
 
     private static readonly Strings English = Load("eng");
     private static readonly Strings SimplifiedChinese = Load("zhs");
@@ -16,10 +19,20 @@ internal static class ModLocalization
 
     internal static Strings Current => ForLanguage(LocManager.Instance?.Language);
 
-    internal static string OptionText(bool title, bool locked)
+    internal static string OptionDescription(LocString description, bool locked)
     {
         var strings = Current;
-        return title ? strings.OptionTitle : locked ? strings.LimitReached : strings.OptionDescription;
+        var text = locked ? strings.LimitReached : strings.OptionDescription;
+        var run = description.Variables.ContainsKey(RunRemaining);
+        var encounter = description.Variables.ContainsKey(EncounterRemaining);
+        var counts = (run, encounter) switch
+        {
+            (true, true) => $"{strings.RunRemainingText} · {strings.EncounterRemainingText}",
+            (true, false) => strings.RunRemainingText,
+            (false, true) => strings.EncounterRemainingText,
+            _ => null
+        };
+        return counts == null ? text : $"{text}\n{counts}";
     }
 
     private static Strings ForLanguage(string? language) => language switch

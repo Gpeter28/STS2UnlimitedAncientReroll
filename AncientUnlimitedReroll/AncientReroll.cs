@@ -64,10 +64,20 @@ public static class AncientReroll
 
     private static EventOption[] AddRerollOption(AncientEventModel ancient, IReadOnlyList<EventOption> rewards)
     {
-        var canReroll = RerollSession.CanReroll(ancient);
+        var (run, encounter) = RerollSession.GetRemaining(ancient);
+        var canReroll = run != 0 && encounter != 0;
+        var description = new LocString("events", canReroll ? DescriptionKey : LimitReachedKey);
+        if (run is int runRemaining)
+        {
+            description.Add(ModLocalization.RunRemaining, runRemaining);
+        }
+        if (encounter is int encounterRemaining)
+        {
+            description.Add(ModLocalization.EncounterRemaining, encounterRemaining);
+        }
         var reroll = new EventOption(
             ancient, canReroll ? () => Reroll(ancient) : null, new LocString("events", TitleKey),
-            new LocString("events", canReroll ? DescriptionKey : LimitReachedKey), ChoiceKey, Array.Empty<IHoverTip>());
+            description, ChoiceKey, Array.Empty<IHoverTip>());
         return [rewards[0], rewards[1], rewards[2], reroll.ThatWontSaveToChoiceHistory()];
     }
 
@@ -148,7 +158,9 @@ public static class AncientReroll
                 return true;
             }
 
-            __result = ModLocalization.OptionText(__instance.LocEntryKey == TitleKey, __instance.LocEntryKey == LimitReachedKey);
+            __result = __instance.LocEntryKey == TitleKey
+                ? ModLocalization.Current.OptionTitle
+                : ModLocalization.OptionDescription(__instance, __instance.LocEntryKey == LimitReachedKey);
             return false;
         }
     }

@@ -2,7 +2,7 @@
   "id": "AncientUnlimitedReroll",
   "name": "Unlimited Ancient Reroll",
   "description": "Adds a free fourth option to reroll Ancient rewards. Rerolls are unlimited by default, with optional limits per run and per Ancient encounter. In co-op, the host's limits apply to each player individually.",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "has_pck": false,
   "has_dll": true,
   "affects_gameplay": true,

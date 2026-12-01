@@ -6,5 +6,7 @@
   "PerAncient": "Rerolls per Ancient encounter",
   "SettingsHint": "0 means unlimited. Applies to new runs.\nIn co-op, everyone uses the host's limits.",
   "SettingsTitle": "Mod Settings",
-  "SaveSettings": "Save"
+  "SaveSettings": "Save",
+  "RunRemainingText": "Run remaining: {AncientRerollRunRemaining}",
+  "EncounterRemainingText": "This Ancient: {AncientRerollEncounterRemaining}"
 }

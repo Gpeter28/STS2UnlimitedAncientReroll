@@ -6,5 +6,7 @@
   "PerAncient": "先古遺民刷新次數（每次事件）",
   "SettingsHint": "0 代表無限。新開局時生效。\n連線採用房主的設定。",
   "SettingsTitle": "模組設定",
-  "SaveSettings": "儲存"
+  "SaveSettings": "儲存",
+  "RunRemainingText": "本局剩餘 {AncientRerollRunRemaining} 次",
+  "EncounterRemainingText": "目前事件剩餘 {AncientRerollEncounterRemaining} 次"
 }

@@ -55,8 +55,24 @@ internal sealed class RerollSession
         }
     }
 
-    internal static bool CanReroll(AncientEventModel ancient) =>
-        _current?.HasUses(ancient) ?? true;
+    internal static bool CanReroll(AncientEventModel ancient)
+    {
+        var (run, encounter) = GetRemaining(ancient);
+        return run != 0 && encounter != 0;
+    }
+
+    internal static (int? Run, int? Encounter) GetRemaining(AncientEventModel ancient)
+    {
+        if (_current is not { } session || session._limits.IsUnlimited)
+        {
+            return (null, null);
+        }
+
+        var usage = session._usage.GetValueOrDefault(ancient.Owner!.NetId, RerollUsage.Empty);
+        return (
+            Remaining(session._limits.PerRun, usage.RunCount),
+            Remaining(session._limits.PerAncient, usage.At(Encounter(ancient))));
+    }
 
     internal static long UsedInEncounter(AncientEventModel ancient) =>
         _current?._usage.GetValueOrDefault(ancient.Owner!.NetId, RerollUsage.Empty).At(Encounter(ancient)) ?? 0;
@@ -75,12 +91,8 @@ internal sealed class RerollSession
         session.Save();
     }
 
-    private bool HasUses(AncientEventModel ancient)
-    {
-        var usage = _usage.GetValueOrDefault(ancient.Owner!.NetId, RerollUsage.Empty);
-        return (_limits.PerRun == 0 || usage.RunCount < _limits.PerRun)
-            && (_limits.PerAncient == 0 || usage.At(Encounter(ancient)) < _limits.PerAncient);
-    }
+    private static int? Remaining(int limit, long used) =>
+        limit == 0 ? null : (int)Math.Max(0, limit - used);
 
     private static string Encounter(AncientEventModel ancient) =>
         $"{ancient.Owner!.RunState.RunLocation}:{ancient.Id.Entry}";
