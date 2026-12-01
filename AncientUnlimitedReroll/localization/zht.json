@@ -6,7 +6,7 @@
   "LimitReached": "已達到刷新次數上限。",
   "PerRun": "先古遺民刷新次數（每局）",
   "PerAncient": "先古遺民刷新次數（每次事件）",
-  "SettingsHint": "0 代表無限。新開局時生效。連線採用房主的設定。",
+  "SettingsHint": "0 代表無限。新開局時生效。\n連線採用房主的設定。",
   "SettingsTitle": "模組設定",
   "SaveSettings": "儲存"
 }

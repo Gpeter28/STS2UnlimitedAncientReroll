@@ -6,7 +6,7 @@
   "LimitReached": "You have reached your reroll limit.",
   "PerRun": "Ancient rerolls per run",
   "PerAncient": "Rerolls per Ancient encounter",
-  "SettingsHint": "0 means unlimited. Applies to new runs. In co-op, everyone uses the host's limits.",
+  "SettingsHint": "0 means unlimited. Applies to new runs.\nIn co-op, everyone uses the host's limits.",
   "SettingsTitle": "Mod Settings",
   "SaveSettings": "Save"
 }
