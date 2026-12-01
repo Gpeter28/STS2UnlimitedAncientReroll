@@ -32,7 +32,6 @@ public static class AncientReroll
 
     public static void Initialize()
     {
-        ModLocalization.Initialize();
         new Harmony(ModId).PatchAll(typeof(AncientReroll).Assembly);
     }
 

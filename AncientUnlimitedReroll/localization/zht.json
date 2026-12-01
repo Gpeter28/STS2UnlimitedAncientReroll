@@ -1,6 +1,4 @@
 {
-  "Name": "先古遺民無限刷新",
-  "Description": "先古遺民的第四項可免費刷新獎勵，次數上限可在設定中調整。連線採用房主的設定。",
   "OptionTitle": "刷新選項",
   "OptionDescription": "免費刷新前三項獎勵。",
   "LimitReached": "已達到刷新次數上限。",

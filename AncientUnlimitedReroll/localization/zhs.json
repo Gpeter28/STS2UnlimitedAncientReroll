@@ -1,6 +1,4 @@
 {
-  "Name": "先古遗民无限刷新",
-  "Description": "先古遗民的第四项可免费刷新奖励，次数上限可在设置中调整。联机采用房主的设置。",
   "OptionTitle": "刷新选项",
   "OptionDescription": "免费刷新前三项奖励。",
   "LimitReached": "已达到刷新次数上限。",

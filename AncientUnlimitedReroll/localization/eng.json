@@ -1,6 +1,4 @@
 {
-  "Name": "Unlimited Ancient Reroll",
-  "Description": "Adds a free fourth option to reroll Ancient rewards, with configurable limits. In co-op, everyone uses the host's limits.",
   "OptionTitle": "Reroll Options",
   "OptionDescription": "Reroll the three rewards for free.",
   "LimitReached": "You have reached your reroll limit.",
